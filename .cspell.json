@@ -3,10 +3,7 @@
 	"enabled": true,
 	"ignorePaths": [
 		".git",
-		".agents/skills",
-		".claude/skills",
 		"codebook.toml",
-		"skills-lock.json",
 		"**/pnpm-lock.yaml",
 		"**/coverage",
 		"**/dist",

@@ -5,8 +5,7 @@ import { defineConfig } from 'vite-plus';
 export default defineConfig({
 	fmt: {
 		...fmtBaseConfig,
-		// Skills are copied from upstream as they are, like in `.cspell.json`.
-		ignorePatterns: ['.agents/skills/**', '.claude/skills/**', 'CHANGELOG.md'],
+		ignorePatterns: ['CHANGELOG.md'],
 	},
 	lint: {
 		extends: [lintBaseConfig],
