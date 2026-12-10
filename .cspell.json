@@ -36,6 +36,7 @@
 		"github",
 		"innerhtml",
 		"isnan",
+		"itsb",
 		"kodiak",
 		"linebreak",
 		"lookarounds",
@@ -78,6 +79,7 @@
 		"vite",
 		"vitepress",
 		"vuejs",
+		"wegweiser",
 		"worklet",
 		"yoda"
 	]

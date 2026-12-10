@@ -19,6 +19,7 @@ words = [
 	"github",
 	"innerhtml",
 	"isnan",
+	"itsb",
 	"kodiak",
 	"linebreak",
 	"lookarounds",
@@ -61,6 +62,7 @@ words = [
 	"vite",
 	"vitepress",
 	"vuejs",
+	"wegweiser",
 	"worklet",
 	"yoda",
 ]
