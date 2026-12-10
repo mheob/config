@@ -27,6 +27,16 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
 
+      # The release pull request of the Changesets action consumes the changesets, so it adds none.
+      # Renovate cannot add one.
+      - name: Check changeset
+        if: >-
+          github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main' &&
+          github.event.pull_request.user.login != 'renovate[bot]'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: node scripts/require-changeset.ts "origin/$BASE_REF"
+
       - name: Build files
         run: pnpm run build
 

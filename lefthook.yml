@@ -14,7 +14,8 @@ pre-commit:
 
 pre-push:
   commands:
-    changeset-status:
+    changeset:
       skip:
         - run: 'test -n "$CI"'
-      run: pnpm exec changeset status --since main
+        - run: 'test "$(git branch --show-current)" = main'
+      run: node scripts/require-changeset.ts origin/main
