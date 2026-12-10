@@ -36,7 +36,7 @@ pnpm run release          # Publish packages
 
 ## Conventions
 
-- Create a changeset for every user-facing change (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+- Every pull request adds a changeset, an empty one (`pnpm exec changeset add --empty`) if the change needs no release. The `pre-push` hook and the Check workflow enforce this, see [CONTRIBUTING.md](CONTRIBUTING.md).
 - Each package has its own README with its specific documentation.
 
 ## More Context

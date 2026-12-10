@@ -89,7 +89,7 @@ Closes #123
 
 ### Creating Changesets
 
-For any user-facing changes, create a changeset:
+Every pull request adds a changeset. For a user-facing change, create one:
 
 ```bash
 pnpm run changeset
@@ -108,12 +108,18 @@ Follow the prompts to:
 - Breaking changes (major)
 - Documentation updates that affect package usage (patch)
 
-**Skip changesets for:**
+**Add an empty changeset for changes that need no release:**
 
 - Internal refactoring
 - Test updates
 - CI/CD changes
 - Repository maintenance
+
+```bash
+pnpm exec changeset add --empty
+```
+
+The `pre-push` hook and the Check workflow fail when a branch adds no changeset file compared to `main` (`scripts/require-changeset.ts`). The release pull request and Renovate pull requests are exempt.
 
 ## Code Quality
 
@@ -178,7 +184,7 @@ Before submitting a PR:
 ## Pull Request Process
 
 1. Ensure all tests pass and code is linted
-2. Create a changeset if needed
+2. Add a changeset (an empty one if the change needs no release)
 3. Update documentation if required
 4. Push your branch and create a pull request
 5. Fill out the PR template completely
