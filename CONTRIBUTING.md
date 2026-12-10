@@ -119,7 +119,7 @@ Follow the prompts to:
 pnpm exec changeset add --empty
 ```
 
-The `pre-push` hook and the Check workflow fail when a branch adds no changeset file compared to `main` (`scripts/require-changeset.ts`). The release pull request and Renovate pull requests are exempt.
+The `pre-push` hook and the Check workflow fail when a branch adds no changeset file compared to `main` (`scripts/require-changeset.sh`). The release pull request and Renovate pull requests are exempt.
 
 ## Code Quality
 

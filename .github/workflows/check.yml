@@ -35,7 +35,7 @@ jobs:
           github.event.pull_request.user.login != 'renovate[bot]'
         env:
           BASE_REF: ${{ github.base_ref }}
-        run: node scripts/require-changeset.ts "origin/$BASE_REF"
+        run: sh scripts/require-changeset.sh "origin/$BASE_REF"
 
       - name: Build files
         run: pnpm run build

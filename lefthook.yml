@@ -18,4 +18,4 @@ pre-push:
       skip:
         - run: 'test -n "$CI"'
         - run: 'test "$(git branch --show-current)" = main'
-      run: node scripts/require-changeset.ts origin/main
+      run: sh scripts/require-changeset.sh origin/main
