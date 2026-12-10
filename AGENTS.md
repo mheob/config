@@ -8,3 +8,38 @@ Read `docs/README.md` inside that installed package first, then read the relevan
 
 This block is written and re-added by `turbo` before repository-scoped commands when an AI agent is detected. In the Turborepo source repository, its template is defined in `crates/turborepo-cli/src/cli/agent_guidance.rs`. Removing the managed block while updates are enabled means a later qualifying invocation will add it again. Set `"agentGuidance": false` in the root `turbo.json` or `turbo.jsonc` to opt out; this does not remove an existing block. Keep the block committed with your work to avoid an uncommitted change on the next agent invocation.
 <!-- END:turborepo-agent-rules -->
+
+# Agent Context
+
+This is a monorepo of shareable configuration packages for development tools (`packages/*`). It is a configuration library, not an application, so keep changes backward compatible where possible.
+
+## Structure
+
+- pnpm workspaces with Turborepo for the package tasks; the toolchain is Vite+ (`vp lint`, `vp fmt`, `vp pack`, `vp test`).
+- The root `vite.config.ts` holds the `lint` (OXLint), `fmt` (OXFmt) and `test` (Vitest projects, coverage) blocks. Each package's `vite.config.ts` holds its `pack` (build) and `test` blocks.
+- The tests run in one Vitest run over all packages.
+
+## Key Commands
+
+```bash
+pnpm run build            # Build all packages
+pnpm run lint             # Lint all packages
+pnpm run test             # Build, then run the tests of all packages with coverage
+pnpm run clean            # Clean build artifacts
+pnpm run cspell           # Run spell checker (fails if .cspell.json and codebook.toml words differ)
+pnpm run cspell:sync      # Merge the word lists of .cspell.json and codebook.toml
+pnpm run vite-plus:sync   # Pin oxfmt, oxlint, and @vitest/coverage-v8 to the versions that ship with Vite+
+pnpm run changeset        # Create a changeset
+pnpm run version-packages # Bump versions
+pnpm run release          # Publish packages
+```
+
+## Conventions
+
+- Create a changeset for every user-facing change (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+- Each package has its own README with its specific documentation.
+
+## More Context
+
+- Read [docs/agents/testing.md](docs/agents/testing.md) when you write or change tests or touch the coverage setup.
+- Read [docs/agents/ci-and-services.md](docs/agents/ci-and-services.md) when you touch CI, SonarQube Cloud, Kodiak or Renovate.
