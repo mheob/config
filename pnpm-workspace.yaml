@@ -4,39 +4,36 @@ packages:
 catalogMode: prefer
 
 catalog:
-  "@changesets/cli": ^3.0.3
-  "@commitlint/cli": ^21.2.4
-  "@commitlint/lint": ^21.2.4
-  "@cspell/dict-de-de": ^4.1.3
-  "@mheob/changeset-changelog": ^3.0.2
-  "@types/node": ^26.6.6
-  "@vitest/coverage-v8": 5.1.0
+  "@changesets/cli": ^3.2.0
+  "@commitlint/cli": ^21.3.0
+  "@commitlint/lint": ^21.3.0
+  "@cspell/dict-de-de": ^4.1.5
+  "@mheob/changeset-changelog": ^3.0.3
+  "@types/node": ^26.6.12
+  "@vitest/coverage-v8": 5.1.2
   conventional-changelog-conventionalcommits: ^10.4.1
-  cspell: ^10.5.2
-  cve-lite-cli: ^1.42.0
-  czg: ^1.14.0
-  eslint-plugin-better-tailwindcss: ^4.11.0
+  cspell: ^10.7.0
+  cve-lite-cli: ^1.49.0
+  czg: ^1.14.1
+  eslint-plugin-better-tailwindcss: ^4.12.0
   eslint-plugin-regexp: ^3.3.3
   eslint-plugin-storybook: ^11.0.7
-  lefthook: ^2.2.2
-  oxfmt: 0.79.0
-  oxlint: 1.94.0
-  oxlint-tsgolint: ^7.0.2008
+  lefthook: ^2.3.3
+  oxfmt: 0.83.0
+  oxlint: 1.98.0
+  oxlint-tsgolint: ^7.1.2000
   smol-toml: ^1.9.1
   tailwindcss: ^4.3.5
-  turbo: ^2.11.13
-  typescript: ^7.0.2
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
-  vite-plus: 1.7.0
+  turbo: ^2.11.17
+  typescript: ^7.1.2
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vite-plus: 1.11.1
 
 # Exclude trusted packages from the age gate
 minimumReleaseAgeExclude:
   - "@mheob/*"
 
 overrides:
-  flatted: ^3.4.2
-  minimatch: ^10.2.3
-  picomatch: ^4.0.4
   vite@*: "catalog:"
 
 allowBuilds:

@@ -59,8 +59,8 @@ async function runOxlint(cwd: string, file: string): Promise<string> {
  * Runs oxlint the way a consumer would: from the fixture directory, which holds an
  * `oxlint.config.ts` that extends a preset from the built package.
  *
- * @param fixture The fixture directory inside `test/fixtures`.
- * @param file The file inside the fixture directory to lint.
+ * @param fixture - The fixture directory inside `test/fixtures`.
+ * @param file - The file inside the fixture directory to lint.
  * @returns The reported diagnostics, or the config error.
  */
 async function lintFixture(fixture: string, file: string): Promise<LintResult> {

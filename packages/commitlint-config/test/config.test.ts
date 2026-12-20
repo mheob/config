@@ -43,9 +43,9 @@ describe('commitlint config', () => {
 	 * Loads a fresh copy of the config inside a temporary workspace. The config reads the
 	 * workspace and the branch at import time, so every call imports the module again.
 	 *
-	 * @param workspace The workspace to load the config in.
-	 * @param workspace.branch The checked out branch.
-	 * @param workspace.directories The package directories to create.
+	 * @param workspace - The workspace to load the config in.
+	 * @param workspace.branch - The checked out branch.
+	 * @param workspace.directories - The package directories to create.
 	 * @returns The config, as a consumer's `commitlint.config.ts` would see it.
 	 */
 	async function loadConfig({
