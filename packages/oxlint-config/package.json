@@ -48,7 +48,7 @@
 	"peerDependencies": {
 		"eslint-plugin-better-tailwindcss": "catalog:",
 		"eslint-plugin-regexp": "catalog:",
-		"eslint-plugin-storybook": "catalog:",
+		"eslint-plugin-storybook": "^10.6.7 || ^11.0.0",
 		"oxlint": "^1.94.0",
 		"oxlint-tsgolint": "catalog:"
 	},
