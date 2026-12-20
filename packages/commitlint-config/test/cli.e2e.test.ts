@@ -24,7 +24,7 @@ const configPath = nodePath.join(import.meta.dirname, '../dist/index.mjs');
  * Lints a commit message with the commitlint CLI and the built config, the way a `commit-msg`
  * hook does.
  *
- * @param message The commit message to lint.
+ * @param message - The commit message to lint.
  * @returns The exit code and the printed problems.
  */
 async function lintMessage(message: string): Promise<LintResult> {

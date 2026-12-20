@@ -14,7 +14,7 @@ const RULE_NAMES = Object.keys(tailwindcssConfig().rules ?? {});
 /**
  * Builds the preset and collects the options object of every rule.
  *
- * @param input The input of the preset.
+ * @param input - The input of the preset.
  * @returns The options per rule name.
  */
 // `TailwindcssConfig` can't be made deeply readonly here.
@@ -33,8 +33,8 @@ function ruleOptions(input?: Readonly<TailwindcssConfig>): Record<string, unknow
 /**
  * Builds the expected options for every rule of the preset.
  *
- * @param options The options of the rules that don't accept `ignore`.
- * @param ignoringOptions The options of the rules that accept `ignore`.
+ * @param options - The options of the rules that don't accept `ignore`.
+ * @param ignoringOptions - The options of the rules that accept `ignore`.
  * @returns The expected options per rule name.
  */
 function expectedOptions(options: object, ignoringOptions: object): Record<string, object> {

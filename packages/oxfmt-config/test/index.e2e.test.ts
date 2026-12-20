@@ -30,7 +30,7 @@ const oxfmtEnv = Object.fromEntries(
  * Checks a fixture with oxfmt the way a consumer would: with an `oxfmt.config.ts` that uses the
  * preset from the built package.
  *
- * @param file The file inside `test/fixtures`.
+ * @param file - The file inside `test/fixtures`.
  * @returns The exit code and the printed output.
  */
 async function checkFixture(file: string): Promise<CheckResult> {

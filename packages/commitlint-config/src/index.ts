@@ -43,7 +43,7 @@ const TYPES: NonNullable<CommitizenGitOptions['types']> = [
 /**
  * Returns all packages inside the given path.
  *
- * @param directoryPaths The directory paths with the containing the packages.
+ * @param directoryPaths - The directory paths with the containing the packages.
  * @returns An array of package names.
  */
 function getPackagesFromPath(...directoryPaths: readonly string[]): string[] {

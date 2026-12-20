@@ -17,7 +17,7 @@ const BREAKING_NOTE = 'BREAKING CHANGE: ';
 /**
  * Builds a lowercase filler text, so only the length rules can fail.
  *
- * @param length The number of characters.
+ * @param length - The number of characters.
  * @returns The filler text.
  */
 function filler(length: number): string {
@@ -28,7 +28,7 @@ function filler(length: number): string {
  * Lints a commit message with the config from `src`, the same way the commitlint CLI passes a
  * loaded config to `@commitlint/lint`.
  *
- * @param message The commit message to lint.
+ * @param message - The commit message to lint.
  * @returns The lint outcome with the errors and warnings per rule.
  */
 async function lintMessage(message: string): Promise<Awaited<ReturnType<typeof lint>>> {

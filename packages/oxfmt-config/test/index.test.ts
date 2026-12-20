@@ -9,9 +9,9 @@ const { overrides, ...topLevelOptions } = baseConfig;
  * Formats a file with the preset. `format()` doesn't match `overrides` against the file name, so
  * the test names the override to apply. `index.e2e.test.ts` covers the patterns themselves.
  *
- * @param fileName The file name, which picks the parser.
- * @param source The source text.
- * @param overridePattern The `files` pattern of the override that applies to the file.
+ * @param fileName - The file name, which picks the parser.
+ * @param source - The source text.
+ * @param overridePattern - The `files` pattern of the override that applies to the file.
  * @returns The formatted source text.
  */
 async function formatFile(
@@ -33,6 +33,7 @@ async function formatFile(
 	});
 
 	expect(errors).toStrictEqual([]);
+
 	return code;
 }
 
