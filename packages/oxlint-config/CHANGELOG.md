@@ -1,5 +1,13 @@
 # @mheob/oxlint-config
 
+## 4.1.4
+
+### Patch Changes
+
+- [#489](https://github.com/mheob/config/pull/489) ([@mheob](https://github.com/mheob)): Disable the `import/exports-last` rule in `baseConfig`.
+
+- [#474](https://github.com/mheob/config/pull/474) ([@renovate](https://github.com/apps/renovate)): Accept `eslint-plugin-storybook` 11 as a peer dependency, next to 10.
+
 ## 4.1.3
 
 ### Patch Changes
