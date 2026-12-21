@@ -197,6 +197,7 @@ export const baseConfig = defineConfig({
 		'eslint/sort-keys': ['warn', 'asc', { allowLineSeparatedGroups: true, natural: true }],
 
 		'import/consistent-type-specifier-style': 'off',
+		'import/exports-last': 'off',
 		'import/group-exports': 'off',
 		'import/max-dependencies': ['warn', { max: 20 }],
 		'import/no-anonymous-default-export': 'off',
