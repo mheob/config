@@ -16,7 +16,7 @@ This is a monorepo of shareable configuration packages for development tools (`p
 ## Structure
 
 - pnpm workspaces with Turborepo for the package tasks; the toolchain is Vite+ (`vp lint`, `vp fmt`, `vp pack`, `vp test`).
-- The root `vite.config.ts` holds the `lint` (OXLint), `fmt` (OXFmt) and `test` (Vitest projects, coverage) blocks. Each package's `vite.config.ts` holds its `pack` (build) and `test` blocks.
+- The root `vite.config.ts` holds the `lint` (OXLint), `fmt` (OXFmt) and `test` (Vitest projects, coverage) blocks. Each package that is built has its own `vite.config.ts` with a `pack` block and, where it needs test options, a `test` block.
 - The tests run in one Vitest run over all packages.
 
 ## Key Commands
