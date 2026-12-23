@@ -11,7 +11,7 @@ catalog:
   "@mheob/changeset-changelog": ^3.0.3
   "@types/node": ^26.6.12
   "@vitest/coverage-v8": 5.1.2
-  conventional-changelog-conventionalcommits: ^10.4.1
+  conventional-changelog-conventionalcommits: ^10.4.3
   cspell: ^10.7.0
   cve-lite-cli: ^1.49.0
   czg: ^1.14.1
