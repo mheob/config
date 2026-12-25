@@ -263,6 +263,30 @@ Both arguments are optional — `tailwindcssConfig()` applies the rules with the
 pnpm add -D eslint-plugin-better-tailwindcss
 ```
 
+### `vitePlusConfig`
+
+For projects that lint with `vp lint` from [Vite+](https://viteplus.dev). Projects that run plain `oxlint` leave it out and do not need Vite+.
+
+It loads the `vite-plus` JS plugin, sets `vite-plus/prefer-vite-plus-imports` to `error` (import from `vite-plus` and `vite-plus/test` instead of `vite` and `vitest`) and turns on `typeAware` and `typeCheck`, so `vp check` also type-checks:
+
+```ts
+// vite.config.ts
+import { baseConfig, vitePlusConfig } from '@mheob/oxlint-config';
+import { defineConfig } from 'vite-plus';
+
+export default defineConfig({
+	lint: {
+		extends: [baseConfig, vitePlusConfig],
+	},
+});
+```
+
+**Required peer dependency:**
+
+```bash
+pnpm add -D vite-plus
+```
+
 ## Editor integration
 
 ### VS Code

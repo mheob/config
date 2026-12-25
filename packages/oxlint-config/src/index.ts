@@ -7,3 +7,4 @@ export { readonlyParameterTypesOptions } from './readonly-parameter-types';
 export { storybookConfig } from './storybook';
 export { tailwindcssConfig } from './tailwindcss';
 export type { TailwindcssConfig } from './tailwindcss.types';
+export { vitePlusConfig } from './vite-plus';
