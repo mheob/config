@@ -1,6 +1,6 @@
 {
 	"name": "@mheob/oxlint-config",
-	"version": "4.1.5",
+	"version": "5.0.0",
 	"private": false,
 	"description": "Shared OXLint configuration",
 	"keywords": [
