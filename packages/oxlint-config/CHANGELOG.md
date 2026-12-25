@@ -1,5 +1,11 @@
 # @mheob/oxlint-config
 
+## 4.1.5
+
+### Patch Changes
+
+- [#494](https://github.com/mheob/config/pull/494) ([@mheob](https://github.com/mheob)): Update dependencies across the workspace, including `vite-plus` (1.12.0), `conventional-changelog-conventionalcommits` (^10.4.3), and `eslint-plugin-storybook` (^11.1.0). Raise the `oxlint` peer range in `oxlint-config` to `^1.99.0`, the version that ships with Vite+ 1.12.0.
+
 ## 4.1.4
 
 ### Patch Changes
