@@ -1,0 +1,87 @@
+name: Vite+ sync
+
+# A Vite+ update also needs the versions it ships (`pnpm run vite-plus:sync`), which Renovate cannot
+# run. This commits them to the Renovate pull request. Check fails until then, so Kodiak waits.
+on:
+  pull_request:
+    paths:
+      - pnpm-workspace.yaml
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Sync the Vite+ versions
+    # Only the branches of Renovate in this repository, forks and other authors get no token.
+    if: >-
+      github.event.pull_request.user.login == 'renovate[bot]' && github.event.pull_request.head.repo.full_name ==
+      github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      # `vp fmt` loads the root config, which imports the built config packages.
+      - name: Build files
+        run: pnpm run build
+
+      - name: Sync the Vite+ versions
+        run: pnpm run vite-plus:sync
+        env:
+          # The sync changes the catalog, so its install has to update the lockfile.
+          pnpm_config_frozen_lockfile: "false"
+          pnpm_config_ignore_scripts: "true"
+
+      - name: Look for changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "found=true" >>"$GITHUB_OUTPUT"
+          fi
+
+      # An installation token of the GitHub App `mheob-helper`, because a push with GITHUB_TOKEN
+      # would not run Check again.
+      - name: Create the token of the release app
+        if: steps.changes.outputs.found == 'true'
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-contents: write
+
+      # `gitIgnoredAuthors` in renovate.json names this author, keep the two in line.
+      - name: Commit and push
+        if: steps.changes.outputs.found == 'true'
+        env:
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          user_id="$(gh api "/users/${APP_SLUG}%5Bbot%5D" --jq .id)"
+          git config --local user.name "${APP_SLUG}[bot]"
+          git config --local user.email "${user_id}+${APP_SLUG}[bot]@users.noreply.github.com"
+          git config --local core.hooksPath /dev/null
+          git add --all
+          git commit --message "chore(deps): sync the versions that ship with Vite+"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${HEAD_REF}"

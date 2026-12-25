@@ -21,6 +21,7 @@
 		"release": "changeset publish",
 		"test": "turbo run build && vp test --coverage",
 		"version-packages": "changeset version && pnpm lint",
+		"vite-plus:check": "node scripts/sync-vite-plus-versions.ts --check",
 		"vite-plus:sync": "node scripts/sync-vite-plus-versions.ts && vp fmt pnpm-workspace.yaml packages/oxlint-config/package.json && pnpm install"
 	},
 	"devDependencies": {

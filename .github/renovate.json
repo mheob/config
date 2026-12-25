@@ -5,10 +5,16 @@
 	"description": "Dependabot owns security fixes (see dependabot.yml), so Renovate raises none",
 	"vulnerabilityAlerts": { "enabled": false },
 	"osvVulnerabilityAlerts": false,
+	"gitIgnoredAuthors": ["360607365+mheob-helper[bot]@users.noreply.github.com"],
 	"packageRules": [
 		{
 			"description": "These follow the versions that ship with Vite+, see `pnpm run vite-plus:sync`",
-			"matchPackageNames": ["@vitest/coverage-v8", "oxfmt", "oxlint"],
+			"matchPackageNames": [
+				"@vitest/coverage-v8",
+				"@voidzero-dev/vite-plus-core",
+				"oxfmt",
+				"oxlint"
+			],
 			"enabled": false
 		},
 		{
