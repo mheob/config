@@ -13,20 +13,35 @@ on:
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
+# Read-only GITHUB_TOKEN: every write (the version branch, the tags, the pull request and the
+# GitHub Releases) uses the token of the release app below.
 permissions:
+  contents: read
   id-token: write # Required for OIDC
-  contents: write
-  pull-requests: write
 
 jobs:
   release:
     name: Release
+    # workflow_dispatch can pick any branch; the app token must never run code that is not on main.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
+      # An installation token of the GitHub App `mheob-helper` (not GITHUB_TOKEN), so the pull
+      # request the action opens triggers CI. It is limited to what the release needs and is
+      # revoked when the job ends.
+      - name: Create the token of the release app
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Checkout Repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          token: ${{ secrets.MACHINE_USER_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
@@ -43,24 +58,25 @@ jobs:
       - name: Build files
         run: pnpm run build
 
-      - name: Setup service bot git
+      - name: Set the Git identity of the release app
         env:
-          GIT_EMAIL: ${{ secrets.MACHINE_USER_EMAIL }}
-          GIT_NAME: ${{ secrets.MACHINE_USER_NAME }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
-          git config --local user.email "${GIT_EMAIL}"
-          git config --local user.name "${GIT_NAME}"
+          user_id="$(gh api "/users/${APP_SLUG}%5Bbot%5D" --jq .id)"
+          git config --local user.name "${APP_SLUG}[bot]"
+          git config --local user.email "${user_id}+${APP_SLUG}[bot]@users.noreply.github.com"
 
       - name: Create Release Pull Request or Publish to npm
         id: changesets
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
           commit-message: "chore(release): bump version and deploy packages"
-          github-token: ${{ secrets.MACHINE_USER_TOKEN }}
+          github-token: ${{ steps.app-token.outputs.token }}
           pr-title: "chore(release): bump version and deploy packages"
           publish-script: pnpm run release
           version-script: pnpm run version-packages
         env:
           # The action only uses the `github-token` input, the changelog generator reads this one.
-          GITHUB_TOKEN: ${{ secrets.MACHINE_USER_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           NPM_CONFIG_PROVENANCE: "true"
