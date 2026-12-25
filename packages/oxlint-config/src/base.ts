@@ -1,5 +1,7 @@
 import { defineConfig } from 'oxlint';
 
+import { readonlyParameterTypesOptions } from './readonly-parameter-types';
+
 export const baseConfig = defineConfig({
 	categories: {
 		correctness: 'error',
@@ -56,6 +58,8 @@ export const baseConfig = defineConfig({
 			files: ['**/*.config.ts', '**/*.config.*.ts'],
 			rules: {
 				'eslint/no-console': 'off',
+				// Config files run in Node and read the environment.
+				'node/no-process-env': 'off',
 				'node/no-top-level-await': 'off',
 				'typescript/explicit-function-return-type': 'off',
 				'unicorn/prefer-top-level-await': 'warn',
@@ -242,6 +246,7 @@ export const baseConfig = defineConfig({
 			{ allowStaticOnly: true, allowWithDecorator: true },
 		],
 		'typescript/parameter-properties': ['warn', { prefer: 'parameter-property' }],
+		'typescript/prefer-readonly-parameter-types': ['warn', readonlyParameterTypesOptions],
 
 		// Unicorn rules
 		'unicorn/no-null': 'off',

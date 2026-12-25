@@ -4,12 +4,13 @@ import * as presets from '../src/index';
 
 // What the presets report is covered by `presets.e2e.test.ts`, which runs oxlint on fixtures.
 describe('public API', () => {
-	it('exports every preset', () => {
+	it('exports every preset and the rule options', () => {
 		expect(Object.keys(presets).toSorted()).toStrictEqual([
 			'baseConfig',
 			'baseJsConfig',
 			'nextJsConfig',
 			'reactConfig',
+			'readonlyParameterTypesOptions',
 			'storybookConfig',
 			'tailwindcssConfig',
 		]);
