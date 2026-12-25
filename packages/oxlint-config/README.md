@@ -80,6 +80,8 @@ Also ships with file-specific overrides for CLI files, config files, scripts, Ma
 
 Top-level `await` depends on the file. Importable modules must not use it (`node/no-top-level-await`), because it breaks `require(esm)` for consumers. CLI files (`cli.ts`, `cli/**`), config files (`*.config.ts`), scripts (`scripts/**`) and files with a hashbang may use it, and in CLI, config and script files `unicorn/prefer-top-level-await` asks for it instead of a floating async call.
 
+Config files (`*.config.ts`) may read `process.env`; `node/no-process-env` stays on everywhere else.
+
 It also turns on type-aware linting — see the next section.
 
 ### Type-aware linting
@@ -119,6 +121,31 @@ export default defineConfig({
 
 ```bash
 pnpm add -D oxlint-tsgolint
+```
+
+### Readonly parameters
+
+`typescript/prefer-readonly-parameter-types` does not report built-in types that cannot be made readonly (`AbortSignal`, `CryptoKey`, `Date`, `FormData`, `Headers`, `ReadableStream`, `Request`, `Response`, `URL`, `Uint8Array`), and it ignores parameters without a type annotation.
+
+A rule entry in your project replaces these options instead of merging them. Spread the exported `readonlyParameterTypesOptions` to add your own types:
+
+```ts
+// oxlint.config.ts
+import { baseConfig, readonlyParameterTypesOptions } from '@mheob/oxlint-config';
+import { defineConfig } from 'oxlint';
+
+export default defineConfig({
+	extends: [baseConfig],
+	rules: {
+		'typescript/prefer-readonly-parameter-types': [
+			'warn',
+			{
+				...readonlyParameterTypesOptions,
+				allow: [...readonlyParameterTypesOptions.allow, 'Db'],
+			},
+		],
+	},
+});
 ```
 
 ### `baseJsConfig`

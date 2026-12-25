@@ -168,6 +168,27 @@ describe('baseConfig top-level await', () => {
 	});
 });
 
+describe('baseConfig environment variables', () => {
+	it.each([
+		{ file: 'env.ts', reported: true, title: 'reports `process.env` in importable modules' },
+		{ file: 'vite.config.ts', reported: false, title: 'allows `process.env` in config files' },
+	] as const)('$title', async ({ file, reported }) => {
+		const { diagnostics } = await lintFixture('base', file);
+
+		expect(diagnostics.map(({ code }) => code).includes('node(no-process-env)')).toBe(reported);
+	});
+});
+
+describe('baseConfig readonly parameters', () => {
+	it('reports mutable parameters, but not the built-in types on the allow list', async () => {
+		const { diagnostics } = await lintFixture('base', 'readonly-parameters.ts');
+
+		expect(
+			diagnostics.filter(({ code }) => code === 'typescript(prefer-readonly-parameter-types)'),
+		).toHaveLength(1);
+	});
+});
+
 describe('preset combination from the README', () => {
 	it('loads without a config error', async () => {
 		const { configError } = await lintFixture('combined', 'index.tsx');
