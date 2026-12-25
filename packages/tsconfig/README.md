@@ -1,5 +1,16 @@
 # My personal TypeScript configurations
 
+> [!WARNING]
+> `@mheob/tsconfig` is deprecated and gets no new presets or updates. Existing versions keep working. Move to the preset that fits your project, and compare the compiler options, because they are not identical.
+>
+> | Preset of this package | Replacement |
+> | --- | --- |
+> | `base` | [`@tsconfig/strictest`](https://www.npmjs.com/package/@tsconfig/strictest) |
+> | `commonjs` (default), `esm` | [`@tsconfig/node24`](https://www.npmjs.com/package/@tsconfig/node24) |
+> | `astro` | [`astro/tsconfigs/strict`](https://docs.astro.build/en/guides/typescript/) |
+> | `nextjs` | [`@tsconfig/next`](https://www.npmjs.com/package/@tsconfig/next) |
+> | `react` | [`@tsconfig/vite-react`](https://www.npmjs.com/package/@tsconfig/vite-react) |
+
 To make my configurations a bit easier I share my `tsconfig.json`s.
 
 ## Install
