@@ -34,6 +34,7 @@
 		"lint:fix": "vp lint --fix"
 	},
 	"devDependencies": {
+		"@angular-eslint/eslint-plugin": "catalog:",
 		"@mheob/internal": "workspace:*",
 		"@types/node": "catalog:",
 		"eslint-plugin-better-tailwindcss": "catalog:",
@@ -42,10 +43,11 @@
 		"oxlint": "catalog:",
 		"oxlint-tsgolint": "catalog:",
 		"tailwindcss": "catalog:",
-		"typescript": "catalog:",
+		"typescript": "~6.0.3",
 		"vite-plus": "catalog:"
 	},
 	"peerDependencies": {
+		"@angular-eslint/eslint-plugin": "^22.0.0",
 		"eslint-plugin-better-tailwindcss": "catalog:",
 		"eslint-plugin-regexp": "catalog:",
 		"eslint-plugin-storybook": "^10.6.7 || ^11.0.0",
@@ -53,6 +55,9 @@
 		"oxlint-tsgolint": "catalog:"
 	},
 	"peerDependenciesMeta": {
+		"@angular-eslint/eslint-plugin": {
+			"optional": true
+		},
 		"eslint-plugin-better-tailwindcss": {
 			"optional": true
 		},

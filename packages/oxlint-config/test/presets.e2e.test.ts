@@ -113,6 +113,12 @@ describe.each([
 		preset: 'tailwindcssConfig',
 		rule: 'better-tailwindcss(no-unknown-classes)',
 	},
+	{
+		file: 'constructor-injection.component.ts',
+		fixture: 'angular',
+		preset: 'angularConfig',
+		rule: '@angular-eslint(prefer-inject)',
+	},
 ] as const)('$preset', ({ file, fixture, rule }) => {
 	let result: LintResult;
 

@@ -6,6 +6,7 @@ import * as presets from '../src/index';
 describe('public API', () => {
 	it('exports every preset and the rule options', () => {
 		expect(Object.keys(presets).toSorted()).toStrictEqual([
+			'angularConfig',
 			'baseConfig',
 			'baseJsConfig',
 			'nextJsConfig',
