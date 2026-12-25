@@ -37,6 +37,10 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: sh scripts/require-changeset.sh "origin/$BASE_REF"
 
+      # A Vite+ update is incomplete until the versions it ships are synced, see vite-plus.yml.
+      - name: Check the Vite+ versions
+        run: pnpm run vite-plus:check
+
       - name: Build files
         run: pnpm run build
 
