@@ -4,6 +4,13 @@ Just a summary of my configurations to import easily.
 
 See the readmes in each package for further information.
 
+## Packages
+
+- [`@mheob/commitlint-config`](packages/commitlint-config/README.md): My personal configuration for commitlint.
+- [`@mheob/oxfmt-config`](packages/oxfmt-config/README.md): Shared OXFmt configuration.
+- [`@mheob/oxlint-config`](packages/oxlint-config/README.md): Shared OXLint configuration.
+- [`@mheob/tsconfig`](packages/tsconfig/README.md): Deprecated, use the TypeScript presets of your framework instead.
+
 ## Tipps
 
 ### Kodiak
