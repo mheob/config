@@ -1,6 +1,6 @@
 {
 	"name": "@mheob/tsconfig",
-	"version": "3.0.2",
+	"version": "3.1.0",
 	"description": "Deprecated: use the TypeScript presets of your framework instead.",
 	"keywords": [
 		"config",

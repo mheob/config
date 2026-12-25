@@ -1,5 +1,11 @@
 # @mheob/tsconfig
 
+## 3.1.0
+
+### Minor Changes
+
+- [#497](https://github.com/mheob/config/pull/497) ([@mheob](https://github.com/mheob)): Deprecate the package. The README names a replacement for each preset. Existing versions keep working.
+
 ## 3.0.2
 
 ### Patch Changes
