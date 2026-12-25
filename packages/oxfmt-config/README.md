@@ -58,6 +58,14 @@ Also ships with file-specific overrides:
 | `*.md`                     | Sets `proseWrap: 'never'` (one line per paragraph) |
 | `*.{yaml,yml}`             | Sets `printWidth: 130`, double quotes, spaces      |
 
+## Upgrading
+
+A breaking change is released as a new major version. Renovate with the [shared preset](https://github.com/mheob/renovate-config) opens a separate pull request for it, labeled `major ⚠️`, which Kodiak does not merge on its own.
+
+1. Read the [changelog](https://github.com/mheob/config/blob/main/packages/oxfmt-config/CHANGELOG.md) for every major version you skip over. The steps are listed there, usually under "To upgrade".
+2. Apply them on the branch of the update pull request.
+3. Run the format check and merge once it passes.
+
 ## Editor integration
 
 ### VS Code
