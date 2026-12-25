@@ -108,6 +108,12 @@ describe.each([
 		rule: 'storybook(default-exports)',
 	},
 	{
+		file: 'Dynamic.stories.tsx',
+		fixture: 'storybook',
+		preset: 'storybookConfig',
+		rule: 'storybook(static-csf-properties)',
+	},
+	{
 		file: 'unknown-class.tsx',
 		fixture: 'tailwindcss',
 		preset: 'tailwindcssConfig',

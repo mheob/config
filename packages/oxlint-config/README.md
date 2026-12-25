@@ -210,6 +210,7 @@ Enables Storybook-specific rules for story files (`**/*stories.{js,jsx,ts,tsx}`)
 - Story structure and exports (`default-exports`, `story-exports`)
 - Interaction best practices (`await-interactions`, `context-in-play-function`)
 - Naming conventions (`prefer-pascal-case`, `no-redundant-story-name`)
+- CSF properties must be static (`static-csf-properties`, error); requires `eslint-plugin-storybook` 11 or newer
 - Relaxes `no-console`, `no-alert`, and `rules-of-hooks` inside story files
 
 **Required peer dependency:**
