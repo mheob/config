@@ -121,6 +121,30 @@ pnpm exec changeset add --empty
 
 The `pre-push` hook and the Check workflow fail when a branch adds no changeset file compared to `main` (`scripts/require-changeset.sh`). The release pull request and Renovate pull requests are exempt.
 
+### Breaking Changes in Presets
+
+A change is breaking when a project that consumes the package has to act on the update, for example:
+
+- A check that passed before now fails, because a rule is new at `error` or moves to a category that reports as `error`.
+- An export, a preset or an option is removed, renamed or has to be used differently.
+- A peer dependency becomes required, or a supported peer or Node.js version is dropped.
+
+Announce it like this:
+
+1. Choose a `major` bump for every affected package. This matters: the shared Renovate preset groups minor and patch updates, and Kodiak merges them as soon as the checks pass. It only holds back updates labeled `major ⚠️`.
+2. Mark the pull request title with `!`, for example `feat(oxlint)!: enable type-aware linting`.
+3. In the changeset, say what changes and then list under `**To upgrade:**` what a consuming project has to do. Add how to keep the old behavior, if that is possible. The text ends up in the package's `CHANGELOG.md` as it is.
+
+```md
+---
+'@mheob/oxlint-config': major
+---
+
+`tailwindcssConfig` is now a function.
+
+**To upgrade:** Replace `extends: [tailwindcssConfig]` with `extends: [tailwindcssConfig()]`.
+```
+
 ## Code Quality
 
 ### Linting

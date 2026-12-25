@@ -70,3 +70,11 @@ export default {
 	},
 };
 ```
+
+## Upgrading
+
+A breaking change is released as a new major version. Renovate with the [shared preset](https://github.com/mheob/renovate-config) opens a separate pull request for it, labeled `major ⚠️`, which Kodiak does not merge on its own.
+
+1. Read the [changelog](https://github.com/mheob/config/blob/main/packages/commitlint-config/CHANGELOG.md) for every major version you skip over. The steps are listed there, usually under "To upgrade".
+2. Apply them on the branch of the update pull request.
+3. Run commitlint and merge once it passes.
