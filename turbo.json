@@ -1,6 +1,6 @@
 {
 	"$schema": "https://turbo.build/schema.json",
-	"globalDependencies": [".node-version", "pnpm-lock.yaml", "vite.config.ts"],
+	"globalDependencies": [".node-version", "pnpm-lock.yaml", "tsconfig.base.json", "vite.config.ts"],
 	"globalEnv": ["NODE_ENV"],
 	"tasks": {
 		"build": {

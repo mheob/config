@@ -333,9 +333,6 @@ importers:
       '@mheob/oxlint-config':
         specifier: workspace:*
         version: link:../oxlint-config
-      '@mheob/tsconfig':
-        specifier: workspace:*
-        version: link:../tsconfig
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12

@@ -40,7 +40,6 @@
 		"@mheob/internal": "workspace:*",
 		"@mheob/oxfmt-config": "workspace:*",
 		"@mheob/oxlint-config": "workspace:*",
-		"@mheob/tsconfig": "workspace:*",
 		"@types/node": "catalog:",
 		"czg": "catalog:",
 		"typescript": "catalog:",
