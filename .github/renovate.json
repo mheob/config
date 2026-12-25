@@ -10,6 +10,12 @@
 			"description": "These follow the versions that ship with Vite+, see `pnpm run vite-plus:sync`",
 			"matchPackageNames": ["@vitest/coverage-v8", "oxfmt", "oxlint"],
 			"enabled": false
+		},
+		{
+			"description": "`angularConfig` is tested with TypeScript 6, its plugin cannot load TypeScript 7",
+			"matchFileNames": ["packages/oxlint-config/package.json"],
+			"matchPackageNames": ["typescript"],
+			"allowedVersions": "<6.1"
 		}
 	]
 }

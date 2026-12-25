@@ -189,6 +189,20 @@ export default defineConfig({
 });
 ```
 
+### `angularConfig`
+
+Enables the TypeScript rules of [`angular-eslint`](https://github.com/angular-eslint/angular-eslint) for `**/*.ts` files, which OXLint runs as a JS plugin: its recommended set plus `prefer-signals`. Rules that need type information (`no-uncalled-signals`, `prefer-signal-model`, `reactive-context-must-read-signal`, `no-developer-preview`, `no-experimental`) crash there and are left out.
+
+The plugin needs a TypeScript version below 6.1, the same one Angular needs. With TypeScript 7 in the package that installs it, the config does not load.
+
+OXLint cannot read Angular templates. Lint `*.html` files with ESLint and `angular-eslint`.
+
+**Required peer dependency:**
+
+```bash
+pnpm add -D @angular-eslint/eslint-plugin
+```
+
 ### `storybookConfig`
 
 Enables Storybook-specific rules for story files (`**/*stories.{js,jsx,ts,tsx}`) and `.storybook/main.ts`:

@@ -1,3 +1,4 @@
+export { angularConfig } from './angular';
 export { baseConfig } from './base';
 export { baseJsConfig } from './base-js';
 export { nextJsConfig } from './nextjs';
