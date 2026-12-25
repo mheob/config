@@ -2,6 +2,9 @@
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
 	"extends": ["github>mheob/renovate-config"],
 	"schedule": ["before 4am on Wednesday"],
+	"description": "Dependabot owns security fixes (see dependabot.yml), so Renovate raises none",
+	"vulnerabilityAlerts": { "enabled": false },
+	"osvVulnerabilityAlerts": false,
 	"packageRules": [
 		{
 			"description": "These follow the versions that ship with Vite+, see `pnpm run vite-plus:sync`",
