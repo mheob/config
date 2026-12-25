@@ -119,6 +119,12 @@ describe.each([
 		preset: 'angularConfig',
 		rule: '@angular-eslint(prefer-inject)',
 	},
+	{
+		file: 'vitest-import.ts',
+		fixture: 'vite-plus',
+		preset: 'vitePlusConfig',
+		rule: 'vite-plus(prefer-vite-plus-imports)',
+	},
 ] as const)('$preset', ({ file, fixture, rule }) => {
 	let result: LintResult;
 
@@ -192,6 +198,15 @@ describe('baseConfig readonly parameters', () => {
 		expect(
 			diagnostics.filter(({ code }) => code === 'typescript(prefer-readonly-parameter-types)'),
 		).toHaveLength(1);
+	});
+});
+
+describe('vitePlusConfig type checking', () => {
+	// `options` of an extended config only count if oxlint merges them into the root config.
+	it('reports TypeScript compiler diagnostics', async () => {
+		const { diagnostics } = await lintFixture('vite-plus', 'type-error.ts');
+
+		expect(diagnostics.map(({ code }) => code)).toContain('typescript(TS2322)');
 	});
 });
 

@@ -14,6 +14,7 @@ describe('public API', () => {
 			'readonlyParameterTypesOptions',
 			'storybookConfig',
 			'tailwindcssConfig',
+			'vitePlusConfig',
 		]);
 	});
 
