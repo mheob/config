@@ -51,6 +51,7 @@ words = [
 	"textnodes",
 	"trivago",
 	"trunc",
+	"tsconfigs",
 	"tsdown",
 	"tsgo",
 	"tsgolint",
@@ -66,4 +67,3 @@ words = [
 	"worklet",
 	"yoda",
 ]
-

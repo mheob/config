@@ -1,7 +1,7 @@
 {
 	"name": "@mheob/tsconfig",
 	"version": "3.0.2",
-	"description": "My personal configurations for typescript.",
+	"description": "Deprecated: use the TypeScript presets of your framework instead.",
 	"keywords": [
 		"config",
 		"configuration",

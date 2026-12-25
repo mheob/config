@@ -68,6 +68,7 @@
 		"textnodes",
 		"trivago",
 		"trunc",
+		"tsconfigs",
 		"tsdown",
 		"tsgo",
 		"tsgolint",
