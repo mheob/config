@@ -1,5 +1,11 @@
 # @mheob/oxfmt-config
 
+## 1.3.4
+
+### Patch Changes
+
+- [#511](https://github.com/mheob/config/pull/511) ([@mheob](https://github.com/mheob)): Describe in the README how a consuming project upgrades to a new major version.
+
 ## 1.3.3
 
 ### Patch Changes

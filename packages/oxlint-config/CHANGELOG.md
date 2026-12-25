@@ -1,5 +1,28 @@
 # @mheob/oxlint-config
 
+## 5.0.0
+
+### Major Changes
+
+- [#510](https://github.com/mheob/config/pull/510) ([@mheob](https://github.com/mheob)): `storybookConfig` now enables `storybook/static-csf-properties` as an error, so story files with dynamic `title` or other CSF meta values fail lint. The rule needs `eslint-plugin-storybook` 11, so its peer range is narrowed from `^10.6.7 || ^11.0.0` to `^11.0.0`.
+  
+  To upgrade:
+  
+  1. Upgrade `eslint-plugin-storybook` to 11: `pnpm add -D eslint-plugin-storybook@^11`.
+  2. Make sure story titles are string literals, or a top-level `const` holding one. Fix any dynamic `title` values that lint now reports.
+
+### Minor Changes
+
+- [#508](https://github.com/mheob/config/pull/508) ([@mheob](https://github.com/mheob)): Add `angularConfig` with the TypeScript rules of `angular-eslint`. It needs `@angular-eslint/eslint-plugin` as a peer dependency.
+
+- [#509](https://github.com/mheob/config/pull/509) ([@mheob](https://github.com/mheob)): Add `vitePlusConfig` for projects that lint with `vp lint`: it loads the Vite+ lint plugin, sets `vite-plus/prefer-vite-plus-imports` to `error` and turns on type-aware linting and type checking. `vite-plus` is an optional peer dependency.
+
+- [#505](https://github.com/mheob/config/pull/505) ([@mheob](https://github.com/mheob)): `baseConfig` now allows `process.env` in config files and no longer reports built-in types such as `Date`, `URL` or `Request` in `typescript/prefer-readonly-parameter-types`. The rule options are exported as `readonlyParameterTypesOptions`.
+
+### Patch Changes
+
+- [#511](https://github.com/mheob/config/pull/511) ([@mheob](https://github.com/mheob)): Describe in the README how a consuming project upgrades to a new major version.
+
 ## 4.1.5
 
 ### Patch Changes
